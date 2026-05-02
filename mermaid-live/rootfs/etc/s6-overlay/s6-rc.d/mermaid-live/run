@@ -1,0 +1,6 @@
+#!/command/with-contenv bashio
+# shellcheck shell=bash
+
+bashio::log.info "Starting Mermaid Live Editor on port 3000"
+exec nginx -g 'daemon off;'
+

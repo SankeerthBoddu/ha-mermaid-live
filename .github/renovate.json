@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", ":dependencyDashboard"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["(^|/)build\\.yaml$"],
+      "matchStringsStrategy": "any",
+      "matchStrings": [
+        "(aarch64|amd64|armhf|armv7|i386):\\s[\"']?(?<depName>.*?):(?<currentValue>.*?)[\"']?\\s"
+      ],
+      "datasourceTemplate": "docker"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["(^|/)Dockerfile$"],
+      "matchStringsStrategy": "any",
+      "matchStrings": [
+        "ARG MERMAID_LIVE_EDITOR_IMAGE=(?<depName>.*?):(?<currentValue>.*?)\\s+"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": [
+        "ghcr.io/hassio-addons/base/amd64",
+        "ghcr.io/hassio-addons/base/aarch64"
+      ],
+      "commitMessagePrefix": "⬆️",
+      "commitMessageTopic": "Addon Base Image"
+    },
+    {
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/mermaid-js/mermaid-live-editor"],
+      "commitMessagePrefix": "✨",
+      "commitMessageTopic": "Mermaid Live Editor upstream image"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+---
+name: Mermaid Live
+version: "0.1.0"
+slug: mermaid-live
+description: Run the official Mermaid Live Editor locally for private diagram editing and preview.
+url: https://github.com/sankeerthboddu/ha-mermaid-live
+arch:
+  - amd64
+  - aarch64
+init: false
+ingress: true
+ingress_port: 3000
+panel_icon: mdi:graph-outline
+panel_title: Mermaid Live
+ports:
+  "3000/tcp": null
+ports_description:
+  "3000/tcp": Optional direct access to the official Mermaid Live Editor UI
+image: ghcr.io/sankeerthboddu/{arch}-ha-mermaid-live

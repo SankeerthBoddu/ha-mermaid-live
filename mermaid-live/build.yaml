@@ -1,0 +1,8 @@
+---
+build_from:
+  amd64: ghcr.io/hassio-addons/base/amd64:18.2.1
+  aarch64: ghcr.io/hassio-addons/base/aarch64:18.2.1
+labels:
+  org.opencontainers.image.title: Mermaid Live
+  org.opencontainers.image.description: Home Assistant add-on wrapping the official Mermaid Live Editor
+  org.opencontainers.image.source: https://github.com/sankeerthboddu/ha-mermaid-live
